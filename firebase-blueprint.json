@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio project showcase",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Project title" },
+        "description": { "type": "string", "description": "Project description" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "Array of image URLs" },
+        "category": { "type": "string", "enum": ["Website", "App", "AI Automation"], "description": "Project category" },
+        "link": { "type": "string", "format": "uri", "description": "Live project link" },
+        "problem": { "type": "string", "description": "Problem the client had" },
+        "solution": { "type": "string", "description": "Solution built" },
+        "results": { "type": "string", "description": "Results achieved" },
+        "techUsed": { "type": "array", "items": { "type": "string" }, "description": "Technologies used" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "description", "category", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "A contact form submission",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Lead name" },
+        "email": { "type": "string", "format": "email", "description": "Lead email" },
+        "phone": { "type": "string", "description": "Lead phone number" },
+        "message": { "type": "string", "description": "Lead message" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp" }
+      },
+      "required": ["name", "email", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user with roles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "uid": { "type": "string", "description": "Firebase Auth UID" }
+      },
+      "required": ["email", "role", "uid"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Portfolio projects"
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Contact form leads"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    }
+  }
+}
